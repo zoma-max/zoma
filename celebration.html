@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadan Ad 🌙</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Tahomа;
+    background:url("ramadan.jpg") no-repeat center center fixed;
+    background-size:cover;
+    color:white;
+}
+
+/* Cinematic dark layer */
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+}
+
+/* Camera cinematic zoom */
+.scene{
+    position:relative;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    animation: slowZoom 10s ease-in-out forwards;
+}
+
+@keyframes slowZoom{
+    from{ transform:scale(1); }
+    to{ transform:scale(1.1); }
+}
+
+/* 3D Lantern */
+.lantern{
+    width:200px;
+    margin-bottom:40px;
+    animation: rotateLantern 8s linear infinite;
+    filter: drop-shadow(0 0 20px gold)
+            drop-shadow(0 0 50px orange);
+}
+
+@keyframes rotateLantern{
+    from{ transform:rotateY(0deg); }
+    to{ transform:rotateY(360deg); }
+}
+
+/* Countdown */
+.count{
+    position:absolute;
+    font-size:140px;
+    font-weight:bold;
+    text-shadow:0 0 20px gold,0 0 60px orange;
+    transition:0.5s;
+}
+
+/* Flash effect */
+.flash{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:white;
+    opacity:0;
+    pointer-events:none;
+}
+
+/* Final message */
+.message{
+    position:absolute;
+    text-align:center;
+    font-size:60px;
+    opacity:0;
+    transform:scale(0.5);
+    transition:1.5s;
+    text-shadow:
+        0 0 20px gold,
+        0 0 50px orange,
+        0 0 100px #ffae00;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+<div class="flash" id="flash"></div>
+
+<div class="scene">
+
+    <img src="fanos.png" class="lantern">
+
+    <div class="count" id="count">3</div>
+
+    <div class="message" id="msg"></div>
+
+</div>
+
+<audio id="intro" src="intro.mpeg"></audio>
+<audio id="song" src="ramadan.mpeg"></audio>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name") || "يا غالي";
+
+const intro = document.getElementById("intro");
+const song = document.getElementById("song");
+const msg = document.getElementById("msg");
+const count = document.getElementById("count");
+const flash = document.getElementById("flash");
+
+let counter = 3;
+
+window.onload = function(){
+
+    intro.play();
+
+    let interval = setInterval(()=>{
+        counter--;
+        if(counter > 0){
+            count.innerHTML = counter;
+            count.style.transform="scale(1.3)";
+            setTimeout(()=>count.style.transform="scale(1)",300);
+        }else{
+            clearInterval(interval);
+            count.style.display="none";
+
+            /* Flash explosion */
+            flash.style.opacity="1";
+            setTimeout(()=>flash.style.opacity="0",200);
+
+            song.play();
+
+            msg.innerHTML="✨ حازم بيقولك كل سنة وانت طيب يا "+name+" ❤️<br>رمضان كريم 🌙";
+            msg.style.opacity="1";
+            msg.style.transform="scale(1)";
+        }
+    },1000);
+}
+</script>
+
+</body>
+</html>

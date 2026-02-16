@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفاجأة رمضان</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    font-family:Tahoma;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    background:rgba(255,255,255,0.1);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter: blur(10px);
+    width:300px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    margin-top:15px;
+    font-size:16px;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#ffd369;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ffb703;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>اكتب اسمك 🎉</h2>
+    <input type="text" id="nameInput" placeholder="اكتب اسمك هنا">
+    <button onclick="showMessage()">ابدأ المفاجأة 🎁</button>
+</div>
+
+<script>
+function showMessage(){
+    var name = document.getElementById("nameInput").value;
+
+    if(name.trim() === ""){
+        alert("من فضلك اكتب اسمك 😊");
+        return;
+    }
+
+    // ينقلك للصفحة التانية ويبعت الاسم
+    window.location.href = "celebration.html?name=" + encodeURIComponent(name);
+}
+</script>
+
+</body>
+</html>
